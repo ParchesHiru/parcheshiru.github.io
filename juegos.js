@@ -9,7 +9,7 @@
 //  tipo:     'Traducción' o 'Mod HD'
 //  avance:   número de 0 a 100, sin comillas
 //  version:  '0.5.0' al publicar, 0.5.1 y 0.6.0 al corregir, 1.0.0 sin errores conocidos
-//  descarga: enlace del ZIP. Vacío muestra "Descarga disponible pronto"
+//  descarga: enlace del ZIP. Vacío lleva a la página de versiones en GitHub
 //  portada:  imagen propia, por ejemplo 'arte/mi-juego.jpg'
 //  dibujo:   se usa si no hay portada: 'live', 'huerta', 'noir' o 'faro'
 //  id:       nombre corto del enlace (parcheshiru.github.io/#limelight)
