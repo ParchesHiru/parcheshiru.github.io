@@ -48,7 +48,7 @@ input,select{min-height:48px;padding:10px 16px;border:1px solid var(--line);bord
 </style>
 <div class="top"><div class="in"><a class="logo" href="#top"><img src="arte/hiru-logo.png" width="44" height="44" alt="">Parches Hiru</a><nav class="nav" aria-label="Principal"><a href="#catalogo">Catálogo</a><a href="#curso">En progreso</a><a href="#hd">Mods HD</a><a href="#instalar">Instalación</a><a href="#hiru">Hiru</a></nav><a class="btn" href="#apoyo">Apoyar</a></div></div>
 <header class="hero" id="top"><div class="in">
-<div class="say"><h1>Tus juegos, en español y en alta definición</h1><p>Traducciones y mods HD hechos en Chile. Cada ficha te dice qué versión del juego necesitas, cómo instalar el parche y a quién darle crédito.</p>
+<div class="say"><h1>Tus juegos, en español y en alta definición</h1><p>Traducciones y mods HD hechos en Chile. Cada ficha te dice qué versión del juego necesitas y cómo va el parche.</p>
 <form class="find" id="find" role="search"><input id="q0" type="search" placeholder="¿Qué juego buscas?" aria-label="Buscar un juego"><button class="btn">Buscar</button></form>
 <div class="row"><a class="btn alt" href="#catalogo">Todo el catálogo</a><a class="btn alt" href="#curso">Qué se está traduciendo</a></div></div>
 <div class="art"><img src="arte/hiru-control.webp" width="1122" height="1402" alt="Hiru, de pelo corto rubio anaranjado y lazo rojo, juega con un control mientras un patito descansa en su cabeza"></div>
@@ -100,21 +100,12 @@ dialog{width:min(760px,calc(100vw - 24px));max-height:90vh;overflow:auto;padding
 @media(max-width:620px){.sheet{grid-template-columns:minmax(0,1fr);padding:18px}.sheet .cov{width:150px}}
 </style>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
+<script src="juegos.js"></script>
 <script>
 {
-// ===== EDITA AQUÍ =====
-const LINKS={kofi:'https://ko-fi.com/parcheshiru',github:'https://github.com/ParchesHiru',nexus:''};
-// estado: Completado | En progreso | Abandonado · tipo: Traducción | Mod HD
-// id: nombre corto para compartir la ficha (parcheshiru.github.io/#limelight) · av: avance de 0 a 100
-// img: portada propia, por ejemplo 'portadas/juego.jpg' (vacío = ilustración) · descarga: enlace (vacío = pendiente)
-// partes: solo para sagas, cada una con su avance · un dato vacío ('') no aparece en la ficha
-const P=[
-{id:'limelight',n:'Limelight Lemonade Jam',tipo:'Traducción',estado:'Completado',av:100,plat:'PC',gen:'Novela visual',art:'live',img:'',d:'Parche al español de la ruta común, la de Anju y la de Ririko. Juego para mayores de 18.',req:'Copia original de PC',met:'Texto verificado. Se sigue corrigiendo con los errores que se reporten',cred:'Yuzusoft (juego original) y equipo de la versión en inglés',descarga:''},
-{id:'rune-factory-5',n:'Rune Factory 5',tipo:'Traducción',estado:'Completado',av:100,plat:'PC',gen:'Rol y granja',art:'huerta',img:'',d:'Parche al español para un juego que no trae nuestro idioma. Cultiva, explora y haz amistades en el pueblo de Rigbarth.',req:'Copia original de PC',met:'Texto verificado. Se sigue corrigiendo con los errores que se reporten',cred:'Marvelous y XSEED Games (juego original)',descarga:''},
-{id:'meteor-world-actor',n:'Meteor World Actor',tipo:'Traducción',estado:'En progreso',av:0,plat:'PC',gen:'Novela visual',art:'noir',img:'',d:'Historia policial con poderes sobrenaturales en la Séptima República. Son tres novelas y se traducirán en orden.',req:'Copia original de cada novela',met:'',cred:'Heliodor (juego original)',descarga:'',
- partes:[['Meteor World Actor',0],['Badge & Dagger',0],['Gaslight Bullet',0]]}
-];
-// ===== FIN DE LO EDITABLE =====
+// Las fichas y los enlaces se editan en juegos.js
+const mal=typeof JUEGOS==='undefined',LINKS=mal?{kofi:'https://ko-fi.com/parcheshiru',github:'https://github.com/ParchesHiru',nexus:''}:ENLACES;
+const P=mal?[]:JUEGOS.map(j=>({id:j.id,n:j.nombre,tipo:j.tipo,estado:j.estado,av:+j.avance||0,plat:j.plataforma,gen:j.genero,d:j.descripcion,req:j.requisitos,rev:j.revision,orig:j.original,trad:j.traduccion,base:j.textoBase,descarga:j.descarga,img:j.portada,art:j.dibujo,partes:j.partes}));
 const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 let u=0;const G=(a,b,c)=>{const i='g'+(++u);return [`<linearGradient id="${i}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/>${c?`<stop offset=".55" stop-color="${c}"/>`:''}<stop offset="1" stop-color="${b}"/></linearGradient>`,`url(#${i})`]};
 const pic=(sky,body)=>`<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sky[0]}<path d="M0 0h300v400H0z" fill="${sky[1]}"/>${body}</svg>`;
@@ -144,7 +135,7 @@ $('find').onsubmit=v=>{v.preventDefault();$('q').value=$('q0').value;f='';$('tip
 $('curso-lista').innerHTML=P.map((p,i)=>p.estado==='En progreso'?`<button type="button" data-i="${i}"><b><span>${e(p.n)}</span><span>${p.av?p.av+'%':'Ver ficha'}</span></b>${p.partes?'':bar(p.av)}</button>${p.partes?parts(p):''}`:'').join('')||'<p>Todavía no hay un proyecto nuevo en curso. Cuando empiece, el avance aparecerá aquí.</p>';
 $('list').onclick=$('curso-lista').onclick=v=>{const b=v.target.closest('[data-i]');if(b)open(P[b.dataset.i])};
 const open=p=>{
- $('dlg').innerHTML=`<button class="shut" type="button" id="x" aria-label="Cerrar">✕</button><div class="sheet ${p.estado}"><span class="cov">${cover(p)}<span class="tag">${p.estado}</span></span><div class="txt"><h2 id="dt" style="font-size:30px">${e(p.n)}</h2><p>${e(p.d)}</p>${p.partes?parts(p):''}<dl>${[['Tipo',p.tipo],['Género',p.gen],['Avance',p.partes?'':av(p.av)],['Plataforma',p.plat],['Requisitos',p.req],['Revisión',p.met],['Créditos',p.cred]].filter(r=>r[1]).map(r=>`<div><dt>${r[0]}</dt><dd>${e(r[1])}</dd></div>`).join('')}</dl><div class="row">${p.estado==='En progreso'?'':(link(p.descarga,'Descargar')||'<span class="btn" aria-disabled="true">Descarga disponible pronto</span>')}<button class="btn alt" type="button" id="cp">Copiar enlace</button></div>${p.descarga&&LINKS.kofi?`<p>La descarga es gratis. Si te sirvió, puedes <a href="${e(LINKS.kofi)}">aportar US$2 en Ko-fi</a>.</p>`:''}</div></div>`;
+ $('dlg').innerHTML=`<button class="shut" type="button" id="x" aria-label="Cerrar">✕</button><div class="sheet ${p.estado}"><span class="cov">${cover(p)}<span class="tag">${p.estado}</span></span><div class="txt"><h2 id="dt" style="font-size:30px">${e(p.n)}</h2><p>${e(p.d)}</p>${p.partes?parts(p):''}<dl>${[['Tipo',p.tipo],['Género',p.gen],['Avance',p.partes?'':av(p.av)],['Plataforma',p.plat],['Requisitos',p.req],['Revisión',p.rev],['Juego original',p.orig],[p.tipo==='Mod HD'?'Mod':'Traducción',p.trad],['Texto base',p.base]].filter(r=>r[1]).map(r=>`<div><dt>${r[0]}</dt><dd>${e(r[1])}</dd></div>`).join('')}</dl><div class="row">${p.estado==='En progreso'?'':(link(p.descarga,'Descargar')||'<span class="btn" aria-disabled="true">Descarga disponible pronto</span>')}<button class="btn alt" type="button" id="cp">Copiar enlace</button></div>${p.descarga&&LINKS.kofi?`<p>La descarga es gratis. Si te sirvió, puedes <a href="${e(LINKS.kofi)}">aportar US$2 en Ko-fi</a>.</p>`:''}</div></div>`;
  const u=location.href.split('#')[0]+'#'+p.id;history.replaceState(null,'',u);
  $('x').onclick=()=>$('dlg').close();
  $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(u);$('cp').textContent='Enlace copiado'}catch{$('cp').textContent='Copia la dirección del navegador'}};
@@ -155,5 +146,6 @@ $('tipo').hidden=new Set(P.map(p=>p.tipo)).size<2;
 $('dlg').onclick=v=>{if(v.target===$('dlg'))$('dlg').close()};
 $('kofi').innerHTML=link(LINKS.kofi,'Aportar en Ko-fi')||'<b>Muy pronto en Ko-fi.</b>';$('links').innerHTML=link(LINKS.github,'GitHub','alt')+link(LINKS.nexus,'Nexus Mods','alt');
 draw();go();
+if(mal)$('list').innerHTML='<p style="grid-column:1/-1">El catálogo no se pudo cargar. Inténtalo de nuevo en unos minutos.</p>';
 const hi=$('hi'),lo=()=>$('lo').getContext('2d').drawImage(hi,0,0,112,70);hi.complete?lo():hi.onload=lo;$('sl').oninput=()=>$('cmp').style.setProperty('--x',$('sl').value+'%');
 }</script></body></html>
