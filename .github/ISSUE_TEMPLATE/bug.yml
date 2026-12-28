@@ -1,0 +1,29 @@
+name: Bug o cierre del juego
+description: El juego se cierra, se congela o el parche no se instala.
+title: "[Bug] "
+body:
+  - type: input
+    id: juego
+    attributes:
+      label: Juego y versión del parche
+      placeholder: Rune Factory 5, versión 0.5.0
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: ¿Qué pasó y qué estabas haciendo?
+      description: Si puedes, arrastra una captura aquí.
+    validations:
+      required: true
+  - type: input
+    id: tienda
+    attributes:
+      label: ¿Qué edición del juego tienes?
+      description: Por ejemplo, Steam y el número de versión.
+  - type: checkboxes
+    id: sinparche
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: Probé sin el parche y el problema no aparece.

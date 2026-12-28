@@ -1,0 +1,15 @@
+name: Comentario o sugerencia
+description: Cuéntame qué te pareció, qué mejorarías o qué juego te gustaría.
+title: "[Comentario] "
+body:
+  - type: input
+    id: juego
+    attributes:
+      label: Juego
+      description: Opcional.
+  - type: textarea
+    id: comentario
+    attributes:
+      label: Tu comentario
+    validations:
+      required: true

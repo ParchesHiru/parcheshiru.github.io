@@ -8,6 +8,7 @@
 //  estado:   'Completado', 'En progreso' o 'Abandonado'
 //  tipo:     'Traducción' o 'Mod HD'
 //  avance:   número de 0 a 100, sin comillas
+//  version:  '0.5.0' al publicar, 0.5.1 y 0.6.0 al corregir, 1.0.0 sin errores conocidos
 //  descarga: enlace del ZIP. Vacío muestra "Descarga disponible pronto"
 //  portada:  imagen propia, por ejemplo 'arte/mi-juego.jpg'
 //  dibujo:   se usa si no hay portada: 'live', 'huerta', 'noir' o 'faro'
@@ -26,7 +27,8 @@ const JUEGOS = [
     genero: 'Novela visual',
     descripcion: 'Parche al español de la ruta común, la de Anju y la de Ririko. Juego para mayores de 18.',
     requisitos: 'Copia original de PC',
-    revision: 'Texto verificado. Se sigue corrigiendo con los errores que se reporten',
+    version: '0.5.0',
+    revision: 'Texto verificado. Se corrige con cada reporte hasta llegar a la 1.0.0',
     original: 'Yuzusoft',
     traduccion: 'Parches Hiru',
     textoBase: 'Versión en inglés de otro equipo',
@@ -45,7 +47,8 @@ const JUEGOS = [
     genero: 'Rol y granja',
     descripcion: 'Parche al español para un juego que no trae nuestro idioma. Cultiva, explora y haz amistades en el pueblo de Rigbarth.',
     requisitos: 'Copia original de PC',
-    revision: 'Texto verificado. Se sigue corrigiendo con los errores que se reporten',
+    version: '0.5.0',
+    revision: 'Texto verificado. Se corrige con cada reporte hasta llegar a la 1.0.0',
     original: 'Marvelous y XSEED Games',
     traduccion: 'Parches Hiru',
     textoBase: '',
@@ -64,6 +67,7 @@ const JUEGOS = [
     genero: 'Novela visual',
     descripcion: 'Historia policial con poderes sobrenaturales en la Séptima República. Son tres novelas y se traducirán en orden.',
     requisitos: 'Copia original de cada novela',
+    version: '',
     revision: '',
     original: 'Heliodor',
     traduccion: 'Parches Hiru',

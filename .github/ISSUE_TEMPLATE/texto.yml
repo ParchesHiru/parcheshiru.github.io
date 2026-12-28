@@ -1,0 +1,28 @@
+name: Error de escritura
+description: Falta de ortografía, frase rara, texto cortado o sin traducir.
+title: "[Texto] "
+body:
+  - type: input
+    id: juego
+    attributes:
+      label: Juego y versión del parche
+      placeholder: Rune Factory 5, versión 0.5.0
+    validations:
+      required: true
+  - type: textarea
+    id: texto
+    attributes:
+      label: Texto con el error
+      description: Cópialo tal como aparece, o arrastra una captura aquí.
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: ¿Cómo debería decir?
+      description: Opcional.
+  - type: input
+    id: lugar
+    attributes:
+      label: ¿En qué parte del juego aparece?
+      description: Opcional. Capítulo, ruta, personaje o menú.
